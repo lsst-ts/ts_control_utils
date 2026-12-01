@@ -1,11 +1,12 @@
 [package]
 name = "ts_control_utils"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 
 [dependencies]
 approx = "0.5.1"
 config = "0.15.23"
+crc = "3.4.0"
 log = "0.4.29"
 num-traits = "0.2.19"
 serde_json = "1.0.150"
