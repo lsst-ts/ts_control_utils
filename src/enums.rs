@@ -41,6 +41,39 @@ pub trait BitEnum<T: PrimInt> {
     }
 }
 
+/// Generate `impl BitEnum<$t> for $enum_name` bodies that just cast `self` to
+/// `$t`, since Rust has no built-in way to derive a custom trait like this.
+///
+/// The enums must be `Copy` and have primitive-castable (fieldless) variants.
+///
+/// # Example
+/// ```
+/// use ts_control_utils::enums::BitEnum;
+/// use ts_control_utils::impl_bit_enum;
+///
+/// #[derive(Clone, Copy)]
+/// enum Code {
+///     A = 0,
+///     B = 1,
+/// }
+///
+/// impl_bit_enum!(u64 => Code);
+///
+/// assert_eq!(Code::B.bit_value(), 2);
+/// ```
+#[macro_export]
+macro_rules! impl_bit_enum {
+    ($t:ty => $($enum_name:ty),+ $(,)?) => {
+        $(
+            impl $crate::enums::BitEnum<$t> for $enum_name {
+                fn value(&self) -> $t {
+                    *self as $t
+                }
+            }
+        )+
+    };
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
