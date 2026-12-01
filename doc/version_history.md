@@ -1,5 +1,14 @@
 # Version History
 
+0.2.0
+
+- Add the dependency of `crc`.
+- Remove the underscore in struct.
+- Copy the `impl_bit_enum` from **ts_dynalene** to `enums.rs`.
+- Copy the `FromBeByteSlice`, `impl_from_be_byte_slice`, `get_values_from_u8_array()`, `calculate_modbus_crc_and_update_frame()`, `verify_modbus_crc()`, and `get_index_from_array()` from **ts_dynalene** to `utility.rs`.
+- Add the `tcp_client_server_common.rs` and `tcp_client.rs`.
+- Update the `tcp_server.rs`.
+
 0.1.4
 
 - Put the `TcpServer.read_string()` to be public.
