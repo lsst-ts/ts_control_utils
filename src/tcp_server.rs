@@ -19,7 +19,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-use log::info;
+use log;
 use std::net::TcpListener;
 use std::sync::{
     Arc,
@@ -103,7 +103,7 @@ impl TcpServer {
     fn accept(&mut self) -> bool {
         if let Ok((stream, _)) = self.listener.accept() {
             if let Ok(peer_addr) = stream.peer_addr() {
-                info!("{} is connected from {}.", self.connection.name, peer_addr);
+                log::info!("{} is connected from {}.", self.connection.name, peer_addr);
             }
 
             match self.attach_stream(stream) {
@@ -147,7 +147,7 @@ impl TcpServer {
         F1: FnMut(&mut TcpServer, &mut T),
         F2: FnMut(&mut TcpServer, &mut T),
     {
-        info!("{} is running.", self.connection.name);
+        log::info!("{} is running.", self.connection.name);
         while !self.stop.load(Ordering::Relaxed) {
             if self.is_connected() {
                 callback_periodic(self, other);
@@ -160,7 +160,7 @@ impl TcpServer {
             }
         }
 
-        info!("{} is stopped.", self.connection.name);
+        log::info!("{} is stopped.", self.connection.name);
     }
 }
 

@@ -19,7 +19,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-use log::info;
+use log;
 use std::net::TcpStream;
 
 use crate::tcp_client_server_common::{TcpClientServerCommon, TcpConnection};
@@ -63,7 +63,7 @@ impl TcpClient {
         let address = format!("{}:{}", self.host, self.port);
         if let Ok(stream) = TcpStream::connect(address) {
             if let Ok(peer_addr) = stream.peer_addr() {
-                info!("{} is connected to {}.", self.connection.name, peer_addr);
+                log::info!("{} is connected to {}.", self.connection.name, peer_addr);
             }
 
             match self.attach_stream(stream) {
