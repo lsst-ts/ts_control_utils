@@ -1,5 +1,9 @@
 # Version History
 
+## 0.2.1
+
+- Modified the way to use the log level, such as using the `log::info!()` instead of `info!()`.
+
 ## 0.2.0
 
 - Added the dependency of `crc`.
