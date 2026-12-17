@@ -19,7 +19,6 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-use log::{debug, info};
 use serde_json::{Value, from_str};
 use std::io::{BufReader, BufWriter, Error, ErrorKind, Read, Write};
 use std::net::{Shutdown, TcpStream};
@@ -131,7 +130,7 @@ pub trait TcpClientServerCommon {
             Ok(value) => value,
             Err(_) => {
                 if !data.is_empty() {
-                    info!(
+                    log::info!(
                         "{} receives non-JSON message: {}.",
                         self.connection().name,
                         data
@@ -152,7 +151,7 @@ pub trait TcpClientServerCommon {
         let message = String::from_utf8(self.read_bytes(None)).unwrap_or_default();
 
         if !message.is_empty() {
-            debug!("{} receives: {}.", self.connection().name, message);
+            log::debug!("{} receives: {}.", self.connection().name, message);
         }
 
         message
@@ -193,7 +192,7 @@ pub trait TcpClientServerCommon {
                 match stream.read(&mut byte) {
                     Ok(0) => {
                         // The peer is disconnected.
-                        debug!(
+                        log::debug!(
                             "{} is disconnected from the {} when reading.",
                             connection.name,
                             Self::PEER
@@ -324,9 +323,10 @@ pub trait TcpClientServerCommon {
                 }
                 _ => {
                     // The peer is disconnected.
-                    debug!(
+                    log::debug!(
                         "{} fails to flush the stream: {}. Diconnecting...",
-                        connection.name, error
+                        connection.name,
+                        error
                     );
                     self.close_stream();
                 }
@@ -337,7 +337,7 @@ pub trait TcpClientServerCommon {
     /// Close the stream.
     fn close_stream(&mut self) {
         let connection = self.connection_mut();
-        info!("{} is disconnected.", connection.name);
+        log::info!("{} is disconnected.", connection.name);
 
         // Flush the stream in the writer first before closing the stream.
         if let Some(stream) = connection.writer.as_mut() {
