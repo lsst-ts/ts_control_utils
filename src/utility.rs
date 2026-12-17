@@ -415,7 +415,6 @@ mod tests {
 
     use approx::assert_relative_eq;
     use crc::CRC_16_MODBUS;
-    use std::f64::EPSILON;
     use tempfile::Builder;
 
     #[test]
@@ -452,7 +451,7 @@ mod tests {
 
         let setting = get_config(file.path()).get_float("setting").unwrap();
 
-        assert_relative_eq!(setting, 0.94, epsilon = EPSILON);
+        assert_relative_eq!(setting, 0.94, epsilon = f64::EPSILON);
     }
 
     #[test]
@@ -485,7 +484,7 @@ mod tests {
         assert_eq!(setting_str, "abc");
 
         let setting_float: f64 = get_parameter(filepath, "setting_float");
-        assert_relative_eq!(setting_float, 0.94, epsilon = EPSILON);
+        assert_relative_eq!(setting_float, 0.94, epsilon = f64::EPSILON);
 
         let setting_bool: bool = get_parameter(filepath, "setting_bool");
         assert!(setting_bool);
@@ -618,13 +617,13 @@ mod tests {
 
     #[test]
     fn test_assert_relative_eq_vector() {
-        assert_relative_eq_vector(&vec![1.0, 2.0, 3.0], &vec![1.0, 2.0, 3.0], EPSILON);
+        assert_relative_eq_vector(&vec![1.0, 2.0, 3.0], &vec![1.0, 2.0, 3.0], f64::EPSILON);
     }
 
     #[test]
     #[should_panic(expected = "`left == right` failed")]
     fn test_assert_relative_eq_vector_panic_1() {
-        assert_relative_eq_vector(&vec![0.0, 0.0], &vec![0.0, 1.0, 0.0], EPSILON);
+        assert_relative_eq_vector(&vec![0.0, 0.0], &vec![0.0, 1.0, 0.0], f64::EPSILON);
     }
 
     #[test]
@@ -632,6 +631,6 @@ mod tests {
         expected = "assert_relative_eq!(a, b, epsilon = epsilon)\n\n    left  = 0.1\n    right = 1.1\n\n"
     )]
     fn test_assert_relative_eq_vector_panic_2() {
-        assert_relative_eq_vector(&vec![0.0, 0.1, 0.0], &vec![0.0, 1.1, 0.0], EPSILON);
+        assert_relative_eq_vector(&vec![0.0, 0.1, 0.0], &vec![0.0, 1.1, 0.0], f64::EPSILON);
     }
 }

@@ -176,6 +176,7 @@ pub trait TcpClientServerCommon {
     ///
     /// # Returns
     /// A vector that holds the data. It is empty if there is no complete data.
+    #[allow(clippy::drain_collect)]
     fn read_bytes(&mut self, length: Option<usize>) -> Vec<u8> {
         let connection = self.connection_mut();
         let terminator_length = connection.terminator.len();
