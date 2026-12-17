@@ -1,5 +1,9 @@
 # Version History
 
+## 0.2.2
+
+- Fixed the warnings from the latest `rust` and `clippy` version 1.100.1.
+
 ## 0.2.1
 
 - Modified the way to use the log level, such as using the `log::info!()` instead of `info!()`.
